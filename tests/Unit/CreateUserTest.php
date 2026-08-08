@@ -2,6 +2,18 @@
 
 use App\Application\CreateUserInput;
 
+test('test create user object', function () {
+    $user = new CreateUserInput(
+        name: 'John Doe',
+        email: 'k4Lb0@example.com',
+        password: 'password123'
+    );
+
+    expect($user->name)->toBe('John Doe');
+    expect($user->email)->toBe('k4Lb0@example.com');
+    expect($user->password)->toBe('password123');
+});
+
 test('create user successfully', function () {
     $dataLayer = Mockery::mock(\App\Application\CreateUserDataLayer::class);
 
