@@ -11,8 +11,7 @@ class CreateUserDataLayer implements ApplicationCreateUserDataLayer
 {
     public function __construct(
         private Connection $connection
-    ) {
-    }
+    ) {}
 
     #[Override]
     public function store(User $user): void

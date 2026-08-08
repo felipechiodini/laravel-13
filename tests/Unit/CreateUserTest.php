@@ -1,5 +1,7 @@
 <?php
 
+use App\Application\CreateUser;
+use App\Application\CreateUserDataLayer;
 use App\Application\CreateUserInput;
 
 test('test create user object', function () {
@@ -15,7 +17,7 @@ test('test create user object', function () {
 });
 
 test('create user successfully', function () {
-    $dataLayer = Mockery::mock(\App\Application\CreateUserDataLayer::class);
+    $dataLayer = Mockery::mock(CreateUserDataLayer::class);
 
     $dataLayer->shouldReceive('store')
         ->once();
@@ -26,7 +28,7 @@ test('create user successfully', function () {
         password: 'password123'
     );
 
-    $useCase = new \App\Application\CreateUser(
+    $useCase = new CreateUser(
         createUserDataLayer: $dataLayer,
     );
 

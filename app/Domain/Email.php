@@ -8,7 +8,7 @@ class Email
         private string $localPart,
         private string $domain
     ) {
-        if (!filter_var($this->__toString(), FILTER_VALIDATE_EMAIL)) {
+        if (! filter_var($this->__toString(), FILTER_VALIDATE_EMAIL)) {
             throw new \InvalidArgumentException('Invalid email address');
         }
     }

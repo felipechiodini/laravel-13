@@ -13,18 +13,14 @@ final class CreateUserController
         private Request $request,
         private Response $response,
         private CreateUser $createUser
-    ) {
-    }
+    ) {}
 
-    /**
-     * @return Response
-     */
     public function __invoke(): Response
     {
         $this->request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255',
-            'password' => 'required|string|min:8'
+            'password' => 'required|string|min:8',
         ]);
 
         $input = new CreateUserInput(

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CreateUserController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/user', \App\Http\Controllers\CreateUserController::class);
+Route::post('/user', CreateUserController::class);

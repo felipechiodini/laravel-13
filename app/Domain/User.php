@@ -9,8 +9,7 @@ class User
         public string $name,
         public Email $email,
         public string $password
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $data): self
     {
