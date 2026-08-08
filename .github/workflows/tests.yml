@@ -20,6 +20,9 @@ jobs:
           extensions: mbstring, dom, fileinfo, mysql, sqlite, pdo_sqlite
           coverage: none
 
+      - name: Copy .env
+        run: cp .env.example .env
+        
       - name: Install composer dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
